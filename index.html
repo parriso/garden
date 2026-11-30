@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garden Chain — A Little Garden Game</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✿</span><span>GARDEN CHAIN</span></div>
+      <div class="stats">
+        <div><small>SUNLIGHT</small><strong id="sunlight">100</strong></div>
+        <div><small>DAY</small><strong id="dayLabel">1 · MORNING</strong></div>
+        <div><small>GARDEN HEALTH</small><strong id="health">100%</strong></div>
+      </div>
+      <nav class="top-actions">
+        <button id="journalBtn" title="Journal (J)">BOOK</button>
+        <button id="bagBtn" title="Bag (I)">BAG</button>
+        <button id="soundBtn">SND</button>
+        <button id="pauseBtn">Ⅱ</button>
+      </nav>
+    </header>
+
+    <section class="game-layout">
+      <aside class="side-panel">
+        <div class="eyebrow">✦ GARDEN GOAL</div>
+        <h2 id="goalTitle">Plant your first seed</h2>
+        <div class="progress-track"><span id="goalProgress"></span></div>
+        <p class="muted" id="goalText">0 / 1 · +10 SUNLIGHT</p>
+        <div class="panel-rule"></div>
+        <div class="eyebrow">SPECIES</div>
+        <h2><span id="speciesCount">0</span> / 3</h2>
+        <div class="panel-rule"></div>
+        <div class="eyebrow">THREAT: <span class="calm">LOW</span></div>
+        <p class="muted small">A quiet place to grow. Take your time.</p>
+        <div class="tool-card">
+          <div class="eyebrow">CURRENT TOOL</div>
+          <div class="tool-name" id="toolName">Sunpetal Seeds</div>
+          <div class="tool-hint" id="toolHint">SPACE / CLICK · PLANT</div>
+        </div>
+        <div class="controls">
+          <div class="eyebrow">CONTROLS</div>
+          <p><kbd>WASD</kbd> Move</p><p><kbd>SPACE</kbd> Use tool</p>
+          <p><kbd>E</kbd> Interact / harvest</p><p><kbd>1–5</kbd> Tools</p>
+          <p><kbd>I</kbd> Bag · <kbd>J</kbd> Journal</p>
+        </div>
+      </aside>
+
+      <section class="world-wrap">
+        <div class="world-heading"><span>HOME GARDEN</span><span id="weather">DAY 1 · MORNING</span></div>
+        <canvas id="world" width="900" height="600" aria-label="Garden game"></canvas>
+        <div class="world-footer"><span id="statusText">Plant a seed in one of the garden beds.</span><span>ONE GARDEN. EVERYTHING CONNECTED.</span></div>
+      </section>
+    </section>
+
+    <section class="bottom-bar">
+      <div><span class="eyebrow">TOOLBAR</span><strong id="toolbarName">SUNPETAL SEEDS</strong></div>
+      <div class="tool-slots">
+        <button class="tool-slot active" data-tool="0"><b>1</b><span>✿</span><small>SEEDS</small></button>
+        <button class="tool-slot" data-tool="1"><b>2</b><span>♧</span><small>WATER</small></button>
+        <button class="tool-slot" data-tool="2"><b>3</b><span>✂</span><small>HARVEST</small></button>
+        <button class="tool-slot" data-tool="3"><b>4</b><span>❀</span><small>MEADOW</small></button>
+        <button class="tool-slot" data-tool="4"><b>5</b><span>⌖</span><small>INSPECT</small></button>
+      </div>
+      <button class="quiet-button" id="howBtn">HOW TO PLAY</button>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-card">
+      <button class="close" id="closeModal">×</button>
+      <div class="eyebrow" id="modalEyebrow">FIELD NOTES</div>
+      <h1 id="modalTitle">How to play</h1>
+      <div id="modalContent"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+  <script src="src/game.js"></script>
+  <script src="src/ui.js"></script>
+</body>
+</html>
